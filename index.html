@@ -103,13 +103,21 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .search input{width:100%;height:40px;border:1px solid var(--line);border-radius:var(--r);padding:0 12px 0 34px;background:var(--panel)}
 .search input:hover{border-color:#cfd4de}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.app{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-height:196px;box-shadow:var(--shadow);transition:border-color .12s,box-shadow .12s,transform .12s}
+.app{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;min-height:230px;box-shadow:var(--shadow);transition:border-color .12s,box-shadow .12s,transform .12s}
 .app:hover{border-color:var(--accent);box-shadow:var(--shadow-up);transform:translateY(-1px)}
-.app .r1{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.app .cat{font-size:12px;color:var(--muted);margin-top:12px}
-.app h3{font-size:16px;font-weight:600;margin-top:2px}
-.app p{font-size:13px;color:var(--ink-2);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.app .ft{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.app .in{flex:1;background:#fafafa;border-radius:8px;padding:16px 16px 18px;min-height:0}
+.app .r1{display:flex;align-items:center;gap:12px}
+.app .logo{width:36px;height:36px;border-radius:10px;background:#f6e9ff;border:1px solid #ecc9ff;display:grid;place-items:center;color:#7a14b8}
+.app .logo svg{width:20px;height:20px}
+.app .bar1{width:1.5px;height:14px;background:var(--ink-2);border-radius:1px}
+.app .pill{font-size:13px;font-weight:500;padding:2px 12px;border-radius:999px;background:#f0f0f0;border:1px solid var(--line);color:var(--ink-2)}
+.app .pill.ok{background:var(--ok-bg);border-color:#bfe3cc;color:var(--ok)}
+.app .cat{font-size:13px;font-weight:600;color:var(--muted);margin-top:18px}
+.app h3{font-size:18px;font-weight:600;margin-top:8px;letter-spacing:-.01em}
+.app p{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.app .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 12px 8px;font-size:13px;color:var(--muted)}
+.app .ft .d{display:flex;align-items:center;gap:10px}
+.app .m{width:24px;height:24px;border-radius:50%;border:1px solid #cfd4de;background:#f4f5f7;display:grid;place-items:center;font-size:11px;font-weight:500}
 .star{color:#b45309}
 .empty{text-align:center;padding:64px 16px;color:var(--muted)}
 .empty h3{color:var(--ink);font-size:16px;margin-bottom:4px}
@@ -213,6 +221,7 @@ const ico={
   up:'<path d="M12 19V5M6 11l6-6 6 6"/>',doc:'<path d="M7 3h7l4 4v14H7zM14 3v4h4"/>',
   flow:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
   book:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12"/>',
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 4 3 3 0 0 0 2 4 3 3 0 0 0 3 5h1V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 4 3 3 0 0 1-2 4 3 3 0 0 1-3 5h-1V4z"/>',
   bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',srv:'<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>'
 };
 const I=(n)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ico[n]}</svg>`;
@@ -319,8 +328,8 @@ function home(){
       <div class="tabs" role="tablist">${TABS.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}<span class="n">${t[0]==='my'?apps.filter(a=>a.tab==='my').length:t[2]}</span></button>`).join('')}</div>
       <div class="bar"><div class="search">${I('search')}<label class="sr" for="q">Search apps</label><input id="q" placeholder="Search apps" value="${esc(S.q)}"></div>
         <div style="display:flex;gap:10px"><button class="btn" data-act="sort">Sort: ${SORTS[S.sort]}</button><button class="btn dark" data-act="new">${I('plus')}New App</button></div></div>
-      ${list.length?`<div class="grid">${list.map(a=>`<button class="app" data-open="${a.id}"><div class="r1"><span class="st ${a.status==='Published'?'ok':''}">${a.status}</span>${a.star?'<span class="star" title="Favourite" aria-label="Favourite">★</span>':''}</div>
-        <div class="cat">${esc(a.cat)}</div><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p><div class="ft"><span>${a.date}</span><span>${esc(a.domain)}</span></div></button>`).join('')}</div>`
+      ${list.length?`<div class="grid">${list.map(a=>`<button class="app" data-open="${a.id}"><div class="in"><div class="r1"><span class="logo">${I('brain')}</span><span class="bar1"></span><span class="pill ${a.status==='Published'?'ok':''}">${a.status}</span>${a.star?'<span class="star" style="margin-left:auto" title="Favourite" aria-label="Favourite">★</span>':''}</div>
+        <div class="cat">Category: ${esc(a.cat)}</div><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p></div><div class="ft"><span class="d"><span class="m" aria-hidden="true">M</span>${a.date}</span><span>• ${esc(a.domain)}</span></div></button>`).join('')}</div>`
       :`<div class="empty"><h3>No apps match “${esc(S.q)}”</h3><p>Try a different word, or clear the search.</p><button class="btn" data-act="clearq">Clear search</button></div>`}`}
     </section>
   </div></main>`;
