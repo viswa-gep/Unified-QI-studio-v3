@@ -252,7 +252,8 @@ body{display:flex}
 .ph h1{font-size:22px;font-weight:600;letter-spacing:-.01em}
 .back{width:36px;height:36px;border-radius:50%;border:0;background:none;display:grid;place-items:center}
 .back:hover{background:var(--bg)}
-.stats{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
+.stats{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{display:flex;gap:14px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow);transition:border-color .12s,box-shadow .12s}
 .stat:hover{border-color:var(--accent);box-shadow:var(--shadow-up)}
 .stat .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
