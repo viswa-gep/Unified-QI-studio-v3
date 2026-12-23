@@ -128,31 +128,25 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 
 /* APP */
 .shell{display:flex;min-height:calc(100vh - 56px);background:var(--panel)}
-.shell{--nav:#5b2fc9;--nav-soft:#ede8fb;--rail:#f0f1f6}
-.rail{flex:0 0 72px;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;position:sticky;top:56px;height:calc(100vh - 56px);align-self:flex-start}
-.rail .rb{position:relative;width:48px;height:48px;border:0;border-radius:12px;background:none;display:grid;place-items:center;color:var(--ink-2)}
-.rail .rb svg{width:22px;height:22px}
-.rail .rb:hover{background:#e4e6ee}
-.rail .rb[aria-current=true]{background:var(--nav-soft);color:var(--nav)}
-.rail .rb[aria-current=true]::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--nav)}
-.rail hr{width:32px;border:0;border-top:1px solid #d9dce5;margin:6px 0}
-.rail .sp{flex:1}
-.side{flex:0 0 264px;border-right:1px solid var(--line);padding:12px 12px 24px;position:sticky;top:56px;align-self:flex-start;height:calc(100vh - 56px);overflow:auto}
-.side.off{display:none}
-.sw{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;box-shadow:var(--shadow)}
-.sw:hover{border-color:#cfd4de}
-.sw .ic{width:40px;height:40px;border-radius:10px;background:var(--nav-soft);color:var(--nav);display:grid;place-items:center;flex:none}
-.sw b{display:block;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
-.sw small{font-size:13px;color:var(--muted)}
-.sw>svg{margin-left:auto;color:var(--ink-2)}
-.side h2{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:22px 8px 10px}
-.side h2 svg{width:20px;height:20px}
-.side .sub{font-size:12px;font-weight:600;color:var(--muted);margin:16px 12px 4px}
-.side .it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:10px 12px;color:var(--ink-2);font-size:14px;margin-top:2px}
-.side .it svg{width:18px;height:18px;color:#8a93a5}
-.side .it:hover{background:var(--bg);color:var(--ink)}
-.side .it[aria-current=page]{background:var(--nav-soft);color:#3f1f9a;font-weight:600}
-.side .it[aria-current=page] svg{color:var(--nav)}
+.side{flex:0 0 264px;border-right:1px solid var(--line);padding:14px 14px 28px;position:sticky;top:56px;align-self:flex-start;height:calc(100vh - 56px);overflow:auto}
+.side hr{border:0;border-top:1px solid var(--line);margin:10px 0 6px}
+.side .hd{display:flex;align-items:center;gap:12px;margin:20px 0 4px;padding:6px 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.side .hd svg{width:18px;height:18px}
+.side .it{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:9px 12px 9px 40px;color:var(--ink);font-size:14px;margin-top:1px}
+.side .it:hover{background:var(--bg)}
+.side .it[aria-current=page]{background:#eceef3;font-weight:600}
+.side .it.top{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:11px 10px;font-weight:500}
+.side .it.top svg{width:18px;height:18px}
+.side details{margin-top:1px}
+.side summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:9px 12px;border-radius:8px;font-size:14px}
+.side summary::-webkit-details-marker{display:none}
+.side summary:hover{background:var(--bg)}
+.side summary::before{content:"";margin-left:2px;border:4.5px solid transparent;border-left:6px solid var(--muted);border-right:0;transition:transform .12s}
+.side details[open] summary::before{transform:rotate(90deg)}
+.side .kids{margin-left:20px;padding-left:0;border-left:1px solid var(--line)}
+.side .kids .it{padding-left:20px}
+.side .lnk{margin:18px 10px 0;border:0;background:none;color:var(--muted);font-size:13px;padding:4px 2px}
+.side .lnk:hover{color:var(--ink);text-decoration:underline}
 .main{flex:1;min-width:0;padding:20px 32px 56px}
 .crumb{font-size:13px;color:var(--muted)}
 .crumb button{border:0;background:none;padding:0;color:var(--accent-ink)}
@@ -162,7 +156,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .ph h1{font-size:22px;font-weight:600;letter-spacing:-.01em}
 .back{width:36px;height:36px;border-radius:50%;border:0;background:none;display:grid;place-items:center}
 .back:hover{background:var(--bg)}
-.stats{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stats{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .stat{display:flex;gap:14px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow);transition:border-color .12s,box-shadow .12s}
 .stat:hover{border-color:var(--accent);box-shadow:var(--shadow-up)}
 .stat .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -240,6 +234,8 @@ const ico={
   flow:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
   book:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12"/>',
   brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 4 3 3 0 0 0 2 4 3 3 0 0 0 3 5h1V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 4 3 3 0 0 1-2 4 3 3 0 0 1-3 5h-1V4z"/>',
+  monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
   layout:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/>',
@@ -298,16 +294,14 @@ let apps=[
 function mk(tab,status,cat,title,desc,date,domain,star){return{id:'a'+(++uid),tab,status,cat,title,desc,date,domain,star:!!star}}
 const TABS=[['my','My Apps',8],['pub','Published',5],['sys','System Apps',42],['lib','Libraries',42]];
 const SORTS=['Last opened','Name','Category'];
-const NAV=[
- {id:'overview',label:'Overview',icon:'grid',items:[['analytics','Analytics','chart'],['versions','Version History','history'],['team','Team Access','users']]},
- {id:'sources',label:'Sources',icon:'book',items:[['knowledge','Knowledge','book'],['documents','Documents (hierarchy)','tree'],['connectors','Connectors','plug']]},
- {id:'data',label:'Data Layer',icon:'db',items:[['model','Domain Model','cube'],['datasets','Data Sets','table'],['schemas','Schemas','braces']]},
- {id:'experience',label:'Experience',icon:'layout',items:[['pages','Pages and Widgets','layout'],['notifications','Notifications (email)','mail'],['locale','Localization','globe']]},
- {id:'autonomy',label:'Autonomy',icon:'bot',items:[['agents','Agents','bot'],'Harness',['skills','Skills','wand'],['tools','Tools','wrench'],['functions','Functions','fx'],['memory','Memory','chip'],'Workflows',['lifecycle','Lifecycle','cycle'],['states','States and Actions','branch'],['decisions','Decision Tables','decide']]},
- {id:'observe',label:'Observe',icon:'activity',items:[['sessions','Sessions','chat'],['tracing','Tracing','trace']]}
+const TREE=[
+ {h:'Sources',icon:'doc',items:[['knowledge','Knowledge'],['documents','Documents (hierarchy)'],['connectors','Connectors'],{g:'Data Layer',items:[['model','Domain Model'],['datasets','Data Sets'],['schemas','Schemas']]}]},
+ {h:'End User Experience',icon:'monitor',items:[['pages','Pages and Widgets'],['notifications','Notifications (email)'],['locale','Localization']]},
+ {h:'Autonomy',icon:'flow',items:[['agents','Agents'],{g:'Agent Capabilities',items:[['skills','Skills'],['tools','Tools'],['functions','Functions'],['memory','Memory']]},{g:'Workflows',items:[['lifecycle','Lifecycle'],['states','States and Actions'],['decisions','Decision Tables']]}]},
+ {h:'Observe',icon:'eye',items:[['sessions','Sessions'],['tracing','Tracing']]}
 ];
-const GROUPS=NAV.filter(g=>g.id!=='overview').map(g=>[g.label,g.items.filter(i=>typeof i!=='string')]);
-const ITEM_ICON={};NAV.forEach(g=>g.items.forEach(i=>{if(typeof i!=='string')ITEM_ICON[i[0]]=i[2]}));
+const FLAT=[];TREE.forEach(t=>t.items.forEach(i=>i.g?i.items.forEach(x=>FLAT.push(x)):FLAT.push(i)));
+const GROUPS=[['all',FLAT]];
 const AGTYPES=[['single','Agent','A single agent with its own skills, tools and memory.'],['multi','Multi-agent orchestration','Several agents that hand work to each other in a defined flow.'],['super','Super agent','A planner that picks and directs other agents to reach a goal.']];
 const TITLE={};GROUPS.forEach(g=>g[1].forEach(i=>TITLE[i[0]]=i[1]));
 const DESC={knowledge:'Documents and datasets your agents can ground their answers in.',documents:'Browse the document hierarchy and access rules.',connectors:'Systems your app reads from and writes to, including MCP servers.',model:'Entities, attributes and relationships that describe this domain.',datasets:'Curated tables and views available to agents and widgets.',schemas:'Structured schemas used for validation and tool inputs.',pages:'Pages and widgets that make up the end-user experience.',notifications:'Email templates and their triggers.',locale:'Languages and translations for this app.',agents:'Single agents, multi-agent orchestrations and super agents that do the work in this app.',skills:'Reusable instructions that teach agents how to do a task.',tools:'Actions agents may call, including MCP tools.',functions:'Deterministic code that agents or workflows can call.',memory:'What agents remember within and across sessions.',lifecycle:'Stages a record moves through, from draft to closed.',states:'States and the actions allowed in each.',decisions:'Rules expressed as tables, evaluated the same way every time.',sessions:'Every conversation and run, with outcome and cost.',tracing:'Step-by-step traces of agent reasoning and tool calls.'};
@@ -404,10 +398,10 @@ function home(){
 function app(r){
   const a=apps.find(x=>x.id===r.id)||sd().app||{id:r.id,title:'Untitled app',cat:'Draft',status:'Draft'};
   const sec=r.sec,pub=a.status==='Published';
-  const grp=sec==='overview'?NAV[0]:NAV.find(g=>g.items.some(i=>typeof i!=='string'&&i[0]===sec))||NAV[1];
-  const nav=`<nav class="rail" aria-label="App areas">${NAV.map((g,k)=>`${k===1?'<hr>':''}<button class="rb" data-grp="${g.id}" aria-current="${g.id===grp.id}" aria-label="${g.label}" title="${g.label}">${I(g.icon)}</button>`).join('')}<span class="sp"></span><button class="rb" data-act="panel" aria-label="${S.panelOff?'Show':'Hide'} section menu" title="${S.panelOff?'Show':'Hide'} section menu">${I('panel')}</button></nav>
-   <nav class="side ${S.panelOff?'off':''}" aria-label="${grp.label}"><button class="sw" data-act="home" title="Back to all apps"><span class="ic">${I('bot')}</span><span><b>${esc(a.title)}</b><small>App · ${pub?'v1.4 live':'Draft'}</small></span>${I('chev')}</button>
-   <h2>${I(grp.icon)}${grp.label}</h2>${grp.items.map(i=>typeof i==='string'?`<div class="sub">${i}</div>`:grp.id==='overview'?`<button class="it" data-atab="${i[0]}" aria-current="${S.appTab===i[0]?'page':'false'}">${I(i[2])}${i[1]}</button>`:`<button class="it" data-sec="${i[0]}" aria-current="${sec===i[0]?'page':'false'}">${I(i[2])}${i[1]}</button>`).join('')}</nav>`;
+  const item=i=>`<button class="it" data-sec="${i[0]}" aria-current="${sec===i[0]?'page':'false'}">${i[1]}</button>`;
+  const nav=`<nav class="side" aria-label="App sections"><button class="it top" data-sec="overview" aria-current="${sec==='overview'?'page':'false'}">${I('grid')}App Overview</button><hr>
+   ${TREE.map(t=>`<div class="hd">${I(t.icon)}${t.h}</div>${t.items.map(i=>i.g?`<details data-g="${i.g}" ${S.closed.has(i.g)?'':'open'}><summary>${i.g}</summary><div class="kids">${i.items.map(item).join('')}</div></details>`:item(i)).join('')}`).join('')}
+   <button class="lnk" data-act="toggleall">${S.closed.size?'Expand all':'Collapse groups'}</button></nav>`;
   let body='';
   if(sec==='overview'){
     body=`<div class="stats">${STATS.map(s=>`<button class="stat" data-sec="${s[2]}"><span class="ic" style="background:${s[3]};color:${s[4]}">${I(s[5])}</span><span><span class="k">${s[0]}</span><br><span class="v">${s[1]}</span></span></button>`).join('')}</div>
@@ -461,7 +455,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.newtype){closeModal();toast('The builder for a '+t.dataset.newtype.toLowerCase()+' is the next screen to design');return}
   if(t.dataset.toast){toast(t.dataset.toast);return}
   if(t.dataset.open){go('#/app/'+t.dataset.open+'/overview');return}
-  if(t.dataset.sec){const r=route();S.secQ='';go('#/app/'+r.id+'/'+t.dataset.sec);return}
+  if(t.dataset.sec){const r=route();const gg=TREE.flatMap(x=>x.items).find(i=>i.g&&i.items.some(y=>y[0]===t.dataset.sec));if(gg)S.closed.delete(gg.g);S.secQ='';go('#/app/'+r.id+'/'+t.dataset.sec);return}
   if(t.dataset.tab){S.tab=t.dataset.tab;S.q='';render();return}
   if(t.dataset.atab){S.appTab=t.dataset.atab;render();return}
   if(t.dataset.grp){const r=route(),g=NAV.find(x=>x.id===t.dataset.grp);const f=g.items.find(i=>typeof i!=='string');S.secQ='';go('#/app/'+r.id+'/'+(g.id==='overview'?'overview':f[0]));return}
@@ -472,7 +466,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.plan){closeModal();create((t.dataset.plan||'New agent app').slice(0,44),'Draft','agents');return}
   switch(t.dataset.act){
     case'home':go('#/');break;
-    case'panel':S.panelOff=!S.panelOff;render();break;
+    case'toggleall':if(S.closed.size)S.closed.clear();else['Data Layer','Agent Capabilities','Workflows'].forEach(g=>S.closed.add(g));render();break;
     case'newagent':modal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nat"><h2 id="nat">New agent</h2><p style="color:var(--muted);margin-top:4px">Choose the type to start from.</p>${AGTYPES.map(t=>`<button class="opt" data-newtype="${t[1]}"><span class="ic">${I(t[0]==='single'?'single':t[0]==='multi'?'users':'crown')}</span><span><b>${t[1]}</b><span class="d">${t[2]}</span></span></button>`).join('')}<div class="acts"><button class="btn" data-act="close">Cancel</button></div></div>`);break;
     case'new':newApp();break;
     case'close':closeModal();break;
