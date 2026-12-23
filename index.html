@@ -293,10 +293,30 @@ const VERS=[['v1.4 (draft)','Added renewal brief orchestration','Today'],['v1.3'
 const TEAM=[['Meera Rao','Owner'],['Arjun Nair','Editor'],['Priya Shah','Editor'],['Dev Patel','Viewer'],['Sana Khan','Viewer']];
 
 /* ---------- state ---------- */
-const S={tab:'my',q:'',sort:0,view:'apps',prompt:'',appTab:'analytics',secQ:'',closed:new Set()};
+const S={tab:'my',q:'',sort:0,view:'apps',prompt:'',appTab:'analytics',secQ:'',closed:new Set(),cfg:'agents'};
 const sd=()=>{try{return JSON.parse(sessionStorage.getItem('qi')||'{}')}catch(e){return{}}};
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');return h[0]==='app'?{page:'app',id:h[1],sec:h[2]||'overview'}:{page:'home'}}
 function go(h){if(location.hash===h)render();else location.hash=h}
+
+
+/* ---------- domain configuration sections ---------- */
+const CFG=[
+ ['agents','Agent Library','Approved agents any app in this domain can reuse.',['Agent','Details','Status','Updated'],[R('Supplier risk analyst','Scores and explains supplier risk · 4 tools','Active','2d ago'),R('Contract summarizer','Summaries and clause extraction · 2 tools','Active','4d ago'),R('RFP drafter','Drafts RFPs from category playbooks','Draft','1d ago'),R('Approval auditor','Answers who changed what, and when','Active','1w ago')]],
+ ['skills','Skill Library','Shared skills that agents can be given.',['Skill','Details','Status','Updated'],[R('Summarize contract','Instruction + 2 tools','Active','2d ago'),R('Score supplier risk','Instruction + 4 tools','Active','4d ago'),R('Normalize supplier names','Instruction + function','Active','1w ago'),R('Draft RFP','Instruction','Draft','1d ago')]],
+ ['integrations','Integrations','Systems and MCP servers connected at domain level.',['Integration','Details','Status','Updated'],[R('SAP S/4HANA','ERP · OData','Connected','1h ago'),R('Coupa','P2P · REST','Connected','4h ago'),R('Jira MCP server','MCP · SSE','Connected','2d ago'),R('Slack','Notifications','Needs auth','5d ago')]],
+ ['policies','Policies','Rules every app and agent in this domain must follow.',['Policy','Applies to','Status','Updated'],[R('Human approval above $50K','All agents · spend actions','Active','3d ago'),R('No external data sharing','All apps','Active','2w ago'),R('Allowed models','Agents · 3 models','Active','1w ago'),R('PII redaction in logs','Sessions and traces','Draft','1d ago')]],
+ ['audit','Audit Log','A record of who changed what in this domain.',['Event','Actor and target','Result','When'],[R('Published app','Meera Rao · Project','Done','10m ago'),R('Edited policy','Arjun Nair · Human approval above $50K','Done','2h ago'),R('Connector auth failed','System · Slack','Error','5h ago'),R('Added agent to library','Priya Shah · Approval auditor','Done','1d ago'),R('Changed role','Meera Rao · Dev Patel → Viewer','Done','2d ago')]],
+ ['analytics','Analytics','Usage and cost across every app in this domain.',['Agent','App','Runs this month','Cost'],[R('Supplier risk analyst','Intelligent Category Management','1,284','$6.20'),R('Contract summarizer','Renewal Watch','902','$4.10'),R('Approval auditor','Project','411','$1.85'),R('RFP drafter','Sourcing','97','$0.90')],[['Active apps','13'],['Runs this month','2,694'],['GEP AI Unit cost','$13.05']]],
+ ['monitor','Policy Monitor','Where policies were checked, passed or blocked.',['Policy','Where it ran','Result','When'],[R('Human approval above $50K','Supplier risk review · step 4','Waiting','12m ago'),R('No external data sharing','Renewal brief · step 2','Done','40m ago'),R('Allowed models','Category strategy flow','Done','1h ago'),R('PII redaction in logs','Trace 9f29','Error','1h ago')]]
+];
+function cfgView(){
+  const c=CFG.find(x=>x[0]===S.cfg)||CFG[0];
+  return `<div class="tabs" role="tablist" aria-label="Domain configuration sections">${CFG.map(x=>`<button role="tab" data-cfg="${x[0]}" aria-selected="${x[0]===c[0]}">${x[1]}</button>`).join('')}</div>
+  <div class="tools"><p class="lead" style="margin:0">${c[2]}</p>${['agents','skills','integrations','policies'].includes(c[0])?`<button class="btn dark" data-toast="The Add flow is the next screen to design">${I('plus')}Add</button>`:''}</div>
+  ${c[5]?`<div class="kpis">${c[5].map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div></div>`).join('')}</div>`:''}
+  <div class="list"><div class="row c4 head">${c[3].map(h=>`<span>${h}</span>`).join('')}</div>
+  ${c[4].map(x=>{const num=c[0]==='analytics';return `<button class="row c4" data-toast="Detail view for “${esc(x.n)}” is the next screen to design"><span class="nm">${esc(x.n)}</span><span class="mt">${esc(x.m)}</span>${num?`<span>${x.s}</span><span class="wh">${x.w}</span>`:`<span><span class="st ${stc(x.s)}">${x.s}</span></span><span class="wh">${x.w}</span>`}</button>`}).join('')}</div>`;
+}
 
 /* ---------- views ---------- */
 function home(){
@@ -324,7 +344,7 @@ function home(){
     <section class="domain">
       <div class="dh"><div><h2>Domain</h2><p>Find and manage apps in your workspace.</p></div>
         <div class="seg"><button data-view="apps" aria-pressed="${S.view==='apps'}">All Apps</button><button data-view="cfg" aria-pressed="${S.view==='cfg'}">Domain Configurations</button></div></div>
-      ${S.view==='cfg'?`<div class="cfg">${[['Data residency','Where this domain stores and processes data.'],['Roles and access','Who can build, publish and approve.'],['Model policy','Allowed models and cost limits per app.'],['Environments','Dev, test and production targets.']].map(c=>`<div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>`:`
+      ${S.view==='cfg'?cfgView():`
       <div class="tabs" role="tablist">${TABS.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}<span class="n">${t[0]==='my'?apps.filter(a=>a.tab==='my').length:t[2]}</span></button>`).join('')}</div>
       <div class="bar"><div class="search">${I('search')}<label class="sr" for="q">Search apps</label><input id="q" placeholder="Search apps" value="${esc(S.q)}"></div>
         <div style="display:flex;gap:10px"><button class="btn" data-act="sort">Sort: ${SORTS[S.sort]}</button><button class="btn dark" data-act="new">${I('plus')}New App</button></div></div>
@@ -386,13 +406,14 @@ function plan(goal){modal(`<div class="dlg" role="dialog" aria-modal="true" aria
 function create(title,cat,sec){const a=mk('my','Draft',cat,title,'New app created from the prototype.',new Date().toLocaleDateString('en-US'),'Default Domain');apps.unshift(a);S.tab='my';go('#/app/'+a.id+'/'+(sec||'overview'))}
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-act],[data-toast],[data-open],[data-sec],[data-tab],[data-atab],[data-view],[data-chip],[data-plan]');if(!t)return;
+  const t=e.target.closest('[data-act],[data-toast],[data-open],[data-sec],[data-tab],[data-atab],[data-view],[data-cfg],[data-chip],[data-plan]');if(!t)return;
   if(t.dataset.act==='close-bg'){if(e.target===t)closeModal();return}
   if(t.dataset.toast){toast(t.dataset.toast);return}
   if(t.dataset.open){go('#/app/'+t.dataset.open+'/overview');return}
   if(t.dataset.sec){const r=route();S.secQ='';go('#/app/'+r.id+'/'+t.dataset.sec);return}
   if(t.dataset.tab){S.tab=t.dataset.tab;S.q='';render();return}
   if(t.dataset.atab){S.appTab=t.dataset.atab;render();return}
+  if(t.dataset.cfg){S.cfg=t.dataset.cfg;render();return}
   if(t.dataset.view){S.view=t.dataset.view;render();return}
   if(t.dataset.chip){S.prompt=t.dataset.chip;render();$('#goal').focus();return}
   if(t.dataset.plan){closeModal();create((t.dataset.plan||'New agent app').slice(0,44),'Draft','orch');return}
