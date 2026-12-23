@@ -128,16 +128,31 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 
 /* APP */
 .shell{display:flex;min-height:calc(100vh - 56px);background:var(--panel)}
-.side{flex:0 0 256px;border-right:1px solid var(--line);padding:12px;position:sticky;top:56px;align-self:flex-start;max-height:calc(100vh - 56px);overflow:auto}
-.side .it{display:block;width:100%;text-align:left;border:0;background:none;border-radius:6px;padding:8px 12px;color:var(--ink-2);font-size:14px}
+.shell{--nav:#5b2fc9;--nav-soft:#ede8fb;--rail:#f0f1f6}
+.rail{flex:0 0 72px;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;position:sticky;top:56px;height:calc(100vh - 56px);align-self:flex-start}
+.rail .rb{position:relative;width:48px;height:48px;border:0;border-radius:12px;background:none;display:grid;place-items:center;color:var(--ink-2)}
+.rail .rb svg{width:22px;height:22px}
+.rail .rb:hover{background:#e4e6ee}
+.rail .rb[aria-current=true]{background:var(--nav-soft);color:var(--nav)}
+.rail .rb[aria-current=true]::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--nav)}
+.rail hr{width:32px;border:0;border-top:1px solid #d9dce5;margin:6px 0}
+.rail .sp{flex:1}
+.side{flex:0 0 264px;border-right:1px solid var(--line);padding:12px 12px 24px;position:sticky;top:56px;align-self:flex-start;height:calc(100vh - 56px);overflow:auto}
+.side.off{display:none}
+.sw{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;box-shadow:var(--shadow)}
+.sw:hover{border-color:#cfd4de}
+.sw .ic{width:40px;height:40px;border-radius:10px;background:var(--nav-soft);color:var(--nav);display:grid;place-items:center;flex:none}
+.sw b{display:block;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
+.sw small{font-size:13px;color:var(--muted)}
+.sw>svg{margin-left:auto;color:var(--ink-2)}
+.side h2{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin:22px 8px 10px}
+.side h2 svg{width:20px;height:20px}
+.side .sub{font-size:12px;font-weight:600;color:var(--muted);margin:16px 12px 4px}
+.side .it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:10px 12px;color:var(--ink-2);font-size:14px;margin-top:2px}
+.side .it svg{width:18px;height:18px;color:#8a93a5}
 .side .it:hover{background:var(--bg);color:var(--ink)}
-.side .it[aria-current=page]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
-.side details{margin-top:6px}
-.side summary{list-style:none;cursor:pointer;padding:10px 12px 6px;font-size:12px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;border-radius:6px}
-.side summary::-webkit-details-marker{display:none}
-.side summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .12s;margin-right:4px}
-.side details[open] summary::after{transform:rotate(-135deg)}
-.side summary:hover{color:var(--ink)}
+.side .it[aria-current=page]{background:var(--nav-soft);color:#3f1f9a;font-weight:600}
+.side .it[aria-current=page] svg{color:var(--nav)}
 .main{flex:1;min-width:0;padding:20px 32px 56px}
 .crumb{font-size:13px;color:var(--muted)}
 .crumb button{border:0;background:none;padding:0;color:var(--accent-ink)}
@@ -166,6 +181,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 button.row:hover{background:var(--bg)}
 .row.head{background:var(--bg);border-top:0;font-size:12px;font-weight:600;color:var(--muted)}
 .row.c4{grid-template-columns:2fr 3fr 1.2fr 1fr}
+.row.c5{grid-template-columns:2fr 1.6fr 2.2fr 1.1fr 1fr}
+.ty{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-size:13px}.ty svg{width:16px;height:16px;color:var(--nav)}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px;margin-top:10px}.opt:hover{border-color:var(--accent)}.opt .ic{width:40px;height:40px;border-radius:10px;background:#ede8fb;color:#5b2fc9;display:grid;place-items:center;flex:none}.opt b{display:block}.opt span.d{font-size:13px;color:var(--muted)}
 .row.c2{grid-template-columns:1fr auto}
 .row .nm{font-weight:600}
 .row .mt{color:var(--ink-2)}.row .wh{color:var(--muted);font-size:13px}
@@ -186,7 +204,7 @@ button.row:hover{background:var(--bg)}
 
 @media (max-width:860px){
   .shell{flex-direction:column}
-  .side{position:static;flex:none;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+  .rail{position:static;flex:none;height:auto;flex-direction:row;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}.rail hr,.rail .sp{display:none}.rail .rb[aria-current=true]::before{display:none}.side{position:static;flex:none;height:auto;border-right:0;border-bottom:1px solid var(--line)}
   .main{padding:16px 16px 40px}
   .domain{padding:20px 16px 40px}
   .row.c4{grid-template-columns:1fr auto}.row.c4 .mt,.row.c4 .wh,.row.head{display:none}
@@ -222,6 +240,33 @@ const ico={
   flow:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
   book:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12"/>',
   brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 4 3 3 0 0 0 2 4 3 3 0 0 0 3 5h1V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 4 3 3 0 0 1-2 4 3 3 0 0 1-3 5h-1V4z"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  layout:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/>',
+  activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  tree:'<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="10" width="6" height="5" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M6 9v10h9M6 12.5h9"/>',
+  cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  table:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/>',
+  braces:'<path d="M9 4C7 4 6 5 6 7v2c0 1.5-1 3-3 3 2 0 3 1.500 3 3v2c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2c0 1.500 1 3 3 3-2 0-3 1.500-3 3v2c0 2-1 3-3 3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  users:'<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.700.8 3 2.800 3 5.500"/>',
+  crown:'<path d="M4 8l4 4 4-6 4 6 4-4-2 11H6z"/>',
+  wand:'<path d="M5 19L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 12l.7 1.300L21 14l-1.300.7L19 16l-.7-1.300L17 14l1.300-.7z"/>',
+  wrench:'<path d="M14.500 6a4 4 0 0 0 4.500 5.500L11 19.500a2 2 0 0 1-3-3l8-8A4 4 0 0 0 14.500 6z"/>',
+  fx:'<path d="M14 4c-2.500 0-3 1.500-3.500 4L9 18c-.5 2-1.200 2.500-3 2.500M6 11h8M14 14l5 6M19 14l-5 6"/>',
+  chip:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+  cycle:'<path d="M20 12a8 8 0 0 1-14 5.300M4 12a8 8 0 0 1 14-5.300M18 3v4h-4M6 21v-4h4"/>',
+  branch:'<circle cx="6" cy="6" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="8" r="2.500"/><path d="M6 8.500v7M18 10.500c0 4-6 3-11 6"/>',
+  decide:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11M15 9v11"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  trace:'<circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M8.500 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.500"/>',
+  chart:'<path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-8"/>',
+  history:'<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 8v4l3 2"/>',
+  chev:'<path d="M6 9l6 6 6-6"/>',
+  panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+  single:'<rect x="6" y="9" width="12" height="9" rx="3"/><path d="M12 5v4M9.500 13.500h.01M14.500 13.500h.01"/>',
   bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',srv:'<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>'
 };
 const I=(n)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ico[n]}</svg>`;
@@ -253,17 +298,19 @@ let apps=[
 function mk(tab,status,cat,title,desc,date,domain,star){return{id:'a'+(++uid),tab,status,cat,title,desc,date,domain,star:!!star}}
 const TABS=[['my','My Apps',8],['pub','Published',5],['sys','System Apps',42],['lib','Libraries',42]];
 const SORTS=['Last opened','Name','Category'];
-const GROUPS=[
- ['Sources',[['knowledge','Knowledge'],['documents','Documents (hierarchy)'],['connectors','Connectors']]],
- ['Data Layer',[['model','Domain Model'],['datasets','Data Sets'],['schemas','Schemas']]],
- ['Experience',[['pages','Pages and Widgets'],['notifications','Notifications (email)'],['locale','Localization']]],
- ['Autonomy',[['orch','Agent Orchestrations']]],
- ['Harness',[['skills','Skills'],['tools','Tools'],['functions','Functions'],['memory','Memory']]],
- ['Workflows',[['lifecycle','Lifecycle'],['states','States and Actions'],['decisions','Decision Tables']]],
- ['Observe',[['sessions','Sessions'],['tracing','Tracing']]]
+const NAV=[
+ {id:'overview',label:'Overview',icon:'grid',items:[['analytics','Analytics','chart'],['versions','Version History','history'],['team','Team Access','users']]},
+ {id:'sources',label:'Sources',icon:'book',items:[['knowledge','Knowledge','book'],['documents','Documents (hierarchy)','tree'],['connectors','Connectors','plug']]},
+ {id:'data',label:'Data Layer',icon:'db',items:[['model','Domain Model','cube'],['datasets','Data Sets','table'],['schemas','Schemas','braces']]},
+ {id:'experience',label:'Experience',icon:'layout',items:[['pages','Pages and Widgets','layout'],['notifications','Notifications (email)','mail'],['locale','Localization','globe']]},
+ {id:'autonomy',label:'Autonomy',icon:'bot',items:[['agents','Agents','bot'],'Harness',['skills','Skills','wand'],['tools','Tools','wrench'],['functions','Functions','fx'],['memory','Memory','chip'],'Workflows',['lifecycle','Lifecycle','cycle'],['states','States and Actions','branch'],['decisions','Decision Tables','decide']]},
+ {id:'observe',label:'Observe',icon:'activity',items:[['sessions','Sessions','chat'],['tracing','Tracing','trace']]}
 ];
+const GROUPS=NAV.filter(g=>g.id!=='overview').map(g=>[g.label,g.items.filter(i=>typeof i!=='string')]);
+const ITEM_ICON={};NAV.forEach(g=>g.items.forEach(i=>{if(typeof i!=='string')ITEM_ICON[i[0]]=i[2]}));
+const AGTYPES=[['single','Agent','A single agent with its own skills, tools and memory.'],['multi','Multi-agent orchestration','Several agents that hand work to each other in a defined flow.'],['super','Super agent','A planner that picks and directs other agents to reach a goal.']];
 const TITLE={};GROUPS.forEach(g=>g[1].forEach(i=>TITLE[i[0]]=i[1]));
-const DESC={knowledge:'Documents and datasets your agents can ground their answers in.',documents:'Browse the document hierarchy and access rules.',connectors:'Systems your app reads from and writes to, including MCP servers.',model:'Entities, attributes and relationships that describe this domain.',datasets:'Curated tables and views available to agents and widgets.',schemas:'Structured schemas used for validation and tool inputs.',pages:'Pages and widgets that make up the end-user experience.',notifications:'Email templates and their triggers.',locale:'Languages and translations for this app.',orch:'Multi-agent flows: which agent acts, with which tools, in what order.',skills:'Reusable instructions that teach agents how to do a task.',tools:'Actions agents may call, including MCP tools.',functions:'Deterministic code that agents or workflows can call.',memory:'What agents remember within and across sessions.',lifecycle:'Stages a record moves through, from draft to closed.',states:'States and the actions allowed in each.',decisions:'Rules expressed as tables, evaluated the same way every time.',sessions:'Every conversation and run, with outcome and cost.',tracing:'Step-by-step traces of agent reasoning and tool calls.'};
+const DESC={knowledge:'Documents and datasets your agents can ground their answers in.',documents:'Browse the document hierarchy and access rules.',connectors:'Systems your app reads from and writes to, including MCP servers.',model:'Entities, attributes and relationships that describe this domain.',datasets:'Curated tables and views available to agents and widgets.',schemas:'Structured schemas used for validation and tool inputs.',pages:'Pages and widgets that make up the end-user experience.',notifications:'Email templates and their triggers.',locale:'Languages and translations for this app.',agents:'Single agents, multi-agent orchestrations and super agents that do the work in this app.',skills:'Reusable instructions that teach agents how to do a task.',tools:'Actions agents may call, including MCP tools.',functions:'Deterministic code that agents or workflows can call.',memory:'What agents remember within and across sessions.',lifecycle:'Stages a record moves through, from draft to closed.',states:'States and the actions allowed in each.',decisions:'Rules expressed as tables, evaluated the same way every time.',sessions:'Every conversation and run, with outcome and cost.',tracing:'Step-by-step traces of agent reasoning and tool calls.'};
 const R=(n,m,s,w)=>({n,m,s,w});
 const ROWS={
  knowledge:[R('Category playbooks','42 documents · SharePoint','Synced','2h ago'),R('Supplier policies','18 documents · Upload','Synced','1d ago'),R('Past RFP responses','310 documents · Drive','Indexing','5m ago')],
@@ -275,7 +322,7 @@ const ROWS={
  pages:[R('Category dashboard','4 widgets','Published','3d ago'),R('Supplier 360','7 widgets','Draft','1d ago')],
  notifications:[R('Approval requested','Email · on state change','Active','1w ago'),R('Contract expiring','Email · 30 days prior','Active','2w ago')],
  locale:[R('English (US)','Default','Complete','—'),R('Hindi','82% translated','In progress','2d ago')],
- orch:[R('Category strategy flow','3 agents · 2 handoffs','Active','1d ago'),R('Supplier risk review','2 agents · 1 approval','Draft','3h ago'),R('Renewal brief','1 agent','Active','5d ago')],
+ agents:[{...R('Supplier risk analyst','1 agent · 4 tools','Active','2d ago'),t:'single'},{...R('Contract summarizer','1 agent · 2 tools','Active','4d ago'),t:'single'},{...R('Category strategy flow','3 agents · 2 handoffs','Active','1d ago'),t:'multi'},{...R('Supplier risk review','2 agents · 1 approval','Draft','3h ago'),t:'multi'},{...R('Renewal brief','2 agents · sequential','Active','5d ago'),t:'multi'},{...R('Procurement copilot','Directs 5 agents · plans from a goal','Active','1d ago'),t:'super'}],
  skills:[R('Summarize contract','Instruction + 2 tools','Active','2d ago'),R('Score supplier risk','Instruction + 4 tools','Active','4d ago'),R('Draft RFP','Instruction','Draft','1d ago')],
  tools:[R('search_contracts','MCP · Jira server','Active','2d ago'),R('get_spend','REST · SAP','Active','4d ago')],
  functions:[R('normalize_supplier_name','Python','Active','1w ago'),R('calc_savings','Python','Active','1w ago')],
@@ -288,12 +335,12 @@ const ROWS={
 };
 const GOOD=['Synced','Active','Connected','Published','Complete','Done','On'],BAD=['Error','Needs auth'];
 const stc=s=>GOOD.includes(s)?'ok':BAD.includes(s)?'bad':(s==='Indexing'||s==='Waiting'||s==='In progress')?'warn':'';
-const STATS=[['Sources','9','knowledge','#fdeceb','#a3231a','doc'],['Orchestrations','9','orch','#e6eefc','#1747ad','flow'],['Agents','9','orch','#fdeceb','#a3231a','bot'],['Knowledge Sources','3','knowledge','#e6f5ec','#17692f','book'],['MCP Servers','3','connectors','#f1e9fb','#6b2fb3','srv'],['Skills','6','skills','#fdf1de','#8a4b00','bolt']];
+const STATS=[['Sources','9','knowledge','#fdeceb','#a3231a','doc'],['Orchestrations','9','agents','#e6eefc','#1747ad','flow'],['Agents','9','agents','#fdeceb','#a3231a','bot'],['Knowledge Sources','3','knowledge','#e6f5ec','#17692f','book'],['MCP Servers','3','connectors','#f1e9fb','#6b2fb3','srv'],['Skills','6','skills','#fdf1de','#8a4b00','bolt']];
 const VERS=[['v1.4 (draft)','Added renewal brief orchestration','Today'],['v1.3','Connected SAP S/4HANA','3 days ago'],['v1.2','New skill: Score supplier risk','1 week ago'],['v1.1','Domain model update','2 weeks ago'],['v1.0','Initial app','1 month ago']];
 const TEAM=[['Meera Rao','Owner'],['Arjun Nair','Editor'],['Priya Shah','Editor'],['Dev Patel','Viewer'],['Sana Khan','Viewer']];
 
 /* ---------- state ---------- */
-const S={tab:'my',q:'',sort:0,view:'apps',prompt:'',appTab:'analytics',secQ:'',closed:new Set(),cfg:'agents'};
+const S={tab:'my',q:'',sort:0,view:'apps',prompt:'',appTab:'analytics',secQ:'',closed:new Set(),cfg:'agents',agType:'all',panelOff:false};
 const sd=()=>{try{return JSON.parse(sessionStorage.getItem('qi')||'{}')}catch(e){return{}}};
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');return h[0]==='app'?{page:'app',id:h[1],sec:h[2]||'overview'}:{page:'home'}}
 function go(h){if(location.hash===h)render();else location.hash=h}
@@ -357,8 +404,10 @@ function home(){
 function app(r){
   const a=apps.find(x=>x.id===r.id)||sd().app||{id:r.id,title:'Untitled app',cat:'Draft',status:'Draft'};
   const sec=r.sec,pub=a.status==='Published';
-  const nav=`<nav class="side" aria-label="App sections"><button class="it" aria-current="${sec==='overview'?'page':'false'}" data-sec="overview">App Overview</button>
-   ${GROUPS.map(g=>`<details data-g="${g[0]}" ${g[1].some(i=>i[0]===sec)||!S.closed.has(g[0])?'open':''}><summary>${g[0]}</summary>${g[1].map(i=>`<button class="it" data-sec="${i[0]}" aria-current="${sec===i[0]?'page':'false'}">${i[1]}</button>`).join('')}</details>`).join('')}</nav>`;
+  const grp=sec==='overview'?NAV[0]:NAV.find(g=>g.items.some(i=>typeof i!=='string'&&i[0]===sec))||NAV[1];
+  const nav=`<nav class="rail" aria-label="App areas">${NAV.map((g,k)=>`${k===1?'<hr>':''}<button class="rb" data-grp="${g.id}" aria-current="${g.id===grp.id}" aria-label="${g.label}" title="${g.label}">${I(g.icon)}</button>`).join('')}<span class="sp"></span><button class="rb" data-act="panel" aria-label="${S.panelOff?'Show':'Hide'} section menu" title="${S.panelOff?'Show':'Hide'} section menu">${I('panel')}</button></nav>
+   <nav class="side ${S.panelOff?'off':''}" aria-label="${grp.label}"><button class="sw" data-act="home" title="Back to all apps"><span class="ic">${I('bot')}</span><span><b>${esc(a.title)}</b><small>App · ${pub?'v1.4 live':'Draft'}</small></span>${I('chev')}</button>
+   <h2>${I(grp.icon)}${grp.label}</h2>${grp.items.map(i=>typeof i==='string'?`<div class="sub">${i}</div>`:grp.id==='overview'?`<button class="it" data-atab="${i[0]}" aria-current="${S.appTab===i[0]?'page':'false'}">${I(i[2])}${i[1]}</button>`:`<button class="it" data-sec="${i[0]}" aria-current="${sec===i[0]?'page':'false'}">${I(i[2])}${i[1]}</button>`).join('')}</nav>`;
   let body='';
   if(sec==='overview'){
     body=`<div class="stats">${STATS.map(s=>`<button class="stat" data-sec="${s[2]}"><span class="ic" style="background:${s[3]};color:${s[4]}">${I(s[5])}</span><span><span class="k">${s[0]}</span><br><span class="v">${s[1]}</span></span></button>`).join('')}</div>
@@ -368,11 +417,12 @@ function app(r){
     else if(S.appTab==='versions')body+=`<div class="list">${VERS.map(v=>`<div class="row c2"><span><span class="nm">${v[0]}</span> &nbsp;<span class="mt">${v[1]}</span></span><span class="wh">${v[2]}</span></div>`).join('')}</div>`;
     else body+=`<div class="list">${TEAM.map(m=>`<div class="row c2" style="border-top:1px solid var(--line-2)"><span class="nm">${m[0]}</span><span class="st">${m[1]}</span></div>`).join('')}</div>`;
   }else{
-    const q=S.secQ.toLowerCase(),rows=(ROWS[sec]||[]).filter(x=>!q||(x.n+x.m).toLowerCase().includes(q));
+    const q=S.secQ.toLowerCase(),rows=(ROWS[sec]||[]).filter(x=>(!q||(x.n+x.m).toLowerCase().includes(q))&&(sec!=='agents'||S.agType==='all'||x.t===S.agType)),isA=sec==='agents',TI={single:'single',multi:'users',super:'crown'},TN={single:'Agent',multi:'Multi-agent orchestration',super:'Super agent'},cl=isA?'c5':'c4';
     body=`<p class="lead">${DESC[sec]||''}</p>
-     <div class="tools"><div class="search">${I('search')}<label class="sr" for="sq">Search ${TITLE[sec]}</label><input id="sq" placeholder="Search ${TITLE[sec]}" value="${esc(S.secQ)}"></div><button class="btn dark" data-toast="The Add flow is the next screen to design">${I('plus')}Add</button></div>
-     <div class="list"><div class="row c4 head"><span>Name</span><span>Details</span><span>Status</span><span>Updated</span></div>
-     ${rows.length?rows.map(x=>`<button class="row c4" data-toast="Detail view for “${esc(x.n)}” is the next screen to design"><span class="nm">${esc(x.n)}</span><span class="mt">${esc(x.m)}</span><span><span class="st ${stc(x.s)}">${x.s}</span></span><span class="wh">${x.w}</span></button>`).join(''):`<div class="empty"><h3>Nothing matches “${esc(S.secQ)}”</h3></div>`}</div>`;
+     <div class="tools"><div class="search">${I('search')}<label class="sr" for="sq">Search ${TITLE[sec]}</label><input id="sq" placeholder="Search ${TITLE[sec]}" value="${esc(S.secQ)}"></div>${isA?`<button class="btn dark" data-act="newagent">${I('plus')}New agent</button>`:`<button class="btn dark" data-toast="The Add flow is the next screen to design">${I('plus')}Add</button>`}</div>
+     ${isA?`<div class="seg" style="margin-top:16px" role="group" aria-label="Agent type">${[['all','All']].concat(AGTYPES.map(t=>[t[0],(t[0]==='single'?'Single agents':t[1]+'s')])).map(t=>`<button data-agt="${t[0]}" aria-pressed="${S.agType===t[0]}">${t[1]}</button>`).join('')}</div>`:''}
+     <div class="list"><div class="row ${cl} head"><span>Name</span>${isA?'<span>Type</span>':''}<span>Details</span><span>Status</span><span>Updated</span></div>
+     ${rows.length?rows.map(x=>`<button class="row ${cl}" data-toast="Detail view for “${esc(x.n)}” is the next screen to design"><span class="nm">${esc(x.n)}</span>${isA?`<span class="ty">${I(TI[x.t])}${TN[x.t]}</span>`:''}<span class="mt">${esc(x.m)}</span><span><span class="st ${stc(x.s)}">${x.s}</span></span><span class="wh">${x.w}</span></button>`).join(''):`<div class="empty"><h3>Nothing matches “${esc(S.secQ)}”</h3></div>`}</div>`;
   }
   return `<div class="shell">${nav}<main class="main"><div class="crumb"><button data-act="home">Home</button> / ${esc(a.cat)} / ${esc(a.title)}</div>
    <div class="ph"><div class="l"><button class="back" data-act="home" aria-label="Back to all apps">${I('back')}</button><h1>${sec==='overview'?'Overview':TITLE[sec]}</h1><span class="st ${pub?'ok':''}">${pub?'Published':'Draft'}</span></div>
@@ -401,24 +451,29 @@ function newApp(){modal(`<form class="dlg" id="nf" role="dialog" aria-modal="tru
   <label for="nc">Category</label><select id="nc"><option>Source to Contract</option><option>Source to Purchasing</option><option>Supplier Management</option><option>Procure to pay</option></select>
   <div class="acts"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn dark">Create app</button></div></form>`)}
 function plan(goal){modal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pt"><h2 id="pt">Here’s how I’ll set this up</h2><div class="goal">“${esc(goal)}”</div>
-  <ol><li>Create an app and link the relevant data sources</li><li>Add an orchestration with an approval-audit agent</li><li>Attach skills, tools and memory from the Harness</li><li>Run a test session, then hand it to you to review</li></ol>
+  <ol><li>Create an app and link the relevant data sources</li><li>Add an agent that audits approval changes</li><li>Attach skills, tools and memory from the Harness</li><li>Run a test session, then hand it to you to review</li></ol>
   <div class="acts"><button class="btn" data-act="close">Edit goal</button><button class="btn pri" data-plan="${esc(goal)}">Create app</button></div></div>`)}
 function create(title,cat,sec){const a=mk('my','Draft',cat,title,'New app created from the prototype.',new Date().toLocaleDateString('en-US'),'Default Domain');apps.unshift(a);S.tab='my';go('#/app/'+a.id+'/'+(sec||'overview'))}
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-act],[data-toast],[data-open],[data-sec],[data-tab],[data-atab],[data-view],[data-cfg],[data-chip],[data-plan]');if(!t)return;
+  const t=e.target.closest('[data-act],[data-toast],[data-newtype],[data-open],[data-sec],[data-tab],[data-atab],[data-view],[data-cfg],[data-grp],[data-agt],[data-chip],[data-plan]');if(!t)return;
   if(t.dataset.act==='close-bg'){if(e.target===t)closeModal();return}
+  if(t.dataset.newtype){closeModal();toast('The builder for a '+t.dataset.newtype.toLowerCase()+' is the next screen to design');return}
   if(t.dataset.toast){toast(t.dataset.toast);return}
   if(t.dataset.open){go('#/app/'+t.dataset.open+'/overview');return}
   if(t.dataset.sec){const r=route();S.secQ='';go('#/app/'+r.id+'/'+t.dataset.sec);return}
   if(t.dataset.tab){S.tab=t.dataset.tab;S.q='';render();return}
   if(t.dataset.atab){S.appTab=t.dataset.atab;render();return}
+  if(t.dataset.grp){const r=route(),g=NAV.find(x=>x.id===t.dataset.grp);const f=g.items.find(i=>typeof i!=='string');S.secQ='';go('#/app/'+r.id+'/'+(g.id==='overview'?'overview':f[0]));return}
+  if(t.dataset.agt){S.agType=t.dataset.agt;render();return}
   if(t.dataset.cfg){S.cfg=t.dataset.cfg;render();return}
   if(t.dataset.view){S.view=t.dataset.view;render();return}
   if(t.dataset.chip){S.prompt=t.dataset.chip;render();$('#goal').focus();return}
-  if(t.dataset.plan){closeModal();create((t.dataset.plan||'New agent app').slice(0,44),'Draft','orch');return}
+  if(t.dataset.plan){closeModal();create((t.dataset.plan||'New agent app').slice(0,44),'Draft','agents');return}
   switch(t.dataset.act){
     case'home':go('#/');break;
+    case'panel':S.panelOff=!S.panelOff;render();break;
+    case'newagent':modal(`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nat"><h2 id="nat">New agent</h2><p style="color:var(--muted);margin-top:4px">Choose the type to start from.</p>${AGTYPES.map(t=>`<button class="opt" data-newtype="${t[1]}"><span class="ic">${I(t[0]==='single'?'single':t[0]==='multi'?'users':'crown')}</span><span><b>${t[1]}</b><span class="d">${t[2]}</span></span></button>`).join('')}<div class="acts"><button class="btn" data-act="close">Cancel</button></div></div>`);break;
     case'new':newApp();break;
     case'close':closeModal();break;
     case'sort':S.sort=(S.sort+1)%3;render();break;
