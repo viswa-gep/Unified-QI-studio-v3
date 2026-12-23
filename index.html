@@ -444,7 +444,7 @@ const VERS=[['v1.4 (draft)','Added renewal brief orchestration','Today'],['v1.3'
 const TEAM=[['Meera Rao','Owner'],['Arjun Nair','Editor'],['Priya Shah','Editor'],['Dev Patel','Viewer'],['Sana Khan','Viewer']];
 
 /* ---------- state ---------- */
-const S={tab:'my',q:'',sort:0,view:'apps',prompt:'',appTab:'analytics',secQ:'',closed:new Set(),cfg:'agents',agType:'all',panelOff:false};
+const S={tab:'my',q:'',sort:0,view:'apps',prompt:'',appTab:'analytics',secQ:'',closed:new Set(['Data Layer','Agent Capabilities','Workflows']),cfg:'agents',agType:'all',panelOff:false};
 const sd=()=>{try{return JSON.parse(sessionStorage.getItem('qi')||'{}')}catch(e){return{}}};
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');return h[0]==='app'?{page:'app',id:h[1],sec:h[2]||'overview'}:h[0]==='brain'?{page:'brain'}:h[0]==='analytics'?{page:'analytics'}:{page:'home'}}
 function go(h){if(location.hash===h)render();else location.hash=h}
@@ -507,6 +507,7 @@ function home(){
 function app(r){
   const a=apps.find(x=>x.id===r.id)||sd().app||{id:r.id,title:'Untitled app',cat:'Draft',status:'Draft'};
   const sec=r.sec,pub=a.status==='Published';
+  if(S.navSec!==sec){S.navSec=sec;const gg=TREE.flatMap(x=>x.items).find(i=>i.g&&i.items.some(y=>y[0]===sec));if(gg)S.closed.delete(gg.g)}
   const item=i=>`<button class="it" data-sec="${i[0]}" aria-current="${sec===i[0]?'page':'false'}">${i[1]}</button>`;
   const nav=`<nav class="side" aria-label="App sections"><button class="it aov" data-sec="overview" aria-current="${sec==='overview'?'page':'false'}">${I('grid')}App Overview</button><hr>
    ${TREE.map(t=>`<div class="hd">${I(t.icon)}${t.h}</div>${t.items.map(i=>i.g?`<details data-g="${i.g}" ${S.closed.has(i.g)?'':'open'}><summary>${i.g}</summary><div class="kids">${i.items.map(item).join('')}</div></details>`:item(i)).join('')}`).join('')}
